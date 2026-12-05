@@ -165,7 +165,7 @@ describe('compactPost', () => {
   it('omits the full content body', () => {
     // A single post's rendered content runs to ~20 KB; a listing of twenty
     // would bury the caller in markup it did not ask for.
-    const compact = compactPost(post) as Record<string, unknown>;
+    const compact = compactPost(post) as unknown as Record<string, unknown>;
     expect(compact.content).toBeUndefined();
     expect(JSON.stringify(compact).length).toBeLessThan(600);
   });

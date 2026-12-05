@@ -1,4 +1,4 @@
-import { McpToolError } from '@chrischall/mcp-utils';
+import { McpToolError, isoDateInZone } from '@chrischall/mcp-utils';
 
 /** One site in the "on the Cheap" network. */
 export interface OtcSite {
@@ -175,14 +175,9 @@ export function siteForBaseUrl(baseUrl: string): OtcSite | undefined {
  * Not `new Date().toISOString()`: that is UTC, and every site in the network
  * sits four to eight hours behind it, so from early evening onward the UTC
  * date is already tomorrow and "what's on today" served tomorrow's calendar.
- * Not the host's local date either — a hosted server runs in UTC. `en-CA`
- * formats as `YYYY-MM-DD`. Pass `now` to pin the clock.
+ * Not the host's local date either — a hosted server runs in UTC. Pass `now`
+ * to pin the clock.
  */
 export function siteToday(site: Pick<OtcSite, 'timeZone'>, now: Date = new Date()): string {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: site.timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(now);
+  return isoDateInZone(now, site.timeZone);
 }

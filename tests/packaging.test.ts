@@ -1,42 +1,34 @@
-// Invariant: .claude-plugin/plugin.json declares its MCP config under
-// `mcpServers` — the key Claude Code reads. The legacy `mcp` key is ignored
-// at load time (it only "worked" because ./.mcp.json is the default path).
-import { describe, it, expect } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { describe, it, expect, beforeAll } from 'vitest';
+import { join } from 'node:path';
+import {
+  checkManifestRoster,
+  checkPackaging,
+  checkReleaseFiles,
+  listBundleTools,
+  type ListedTool,
+} from '@chrischall/mcp-utils/test';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const plugin = JSON.parse(
-  readFileSync(join(ROOT, '.claude-plugin', 'plugin.json'), 'utf8'),
-) as Record<string, unknown>;
+// The publish-time invariants that only fail once a tag exists: plugin.json's
+// `mcpServers` key, `.mcp.json` launching the published package with npx
+// (fleet-audit#1195), server.json and manifest.json schema, the manifest's
+// tool roster, and every version-bearing file registered with release-please.
+const ROOT = join(import.meta.dirname, '..');
 
-describe('plugin packaging', () => {
-  it('declares the MCP config under `mcpServers`, not the ignored `mcp` key', () => {
-    expect(plugin).not.toHaveProperty('mcp');
-    expect(plugin.mcpServers).toBe('./.mcp.json');
+describe('packaging', () => {
+  let tools: ListedTool[];
+  beforeAll(async () => {
+    tools = await listBundleTools({ root: ROOT });
+  }, 120_000);
+
+  it('package.json, plugin.json, .mcp.json, server.json and manifest.json are publishable', () => {
+    expect(checkPackaging({ root: ROOT })).toEqual([]);
   });
 
-  it('points `mcpServers` at a file that exists', () => {
-    expect(typeof plugin.mcpServers).toBe('string');
-    expect(existsSync(join(ROOT, plugin.mcpServers as string))).toBe(true);
+  it('manifest.json lists exactly the served tools', () => {
+    expect(checkManifestRoster({ root: ROOT, registered: tools })).toEqual([]);
   });
-});
 
-// A git-source marketplace install never builds the repo, so `dist/`
-// (gitignored) is absent and a `node ${CLAUDE_PLUGIN_ROOT}/dist/...` launch
-// fails to connect (fleet-audit#1195). Launch the published package instead.
-describe('.mcp.json', () => {
-  const mcp = JSON.parse(readFileSync(join(ROOT, '.mcp.json'), 'utf8')) as {
-    mcpServers: Record<string, { command: string; args: string[] }>;
-  };
-  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { name: string };
-
-  it('launches the published package with npx, never a dist/ path', () => {
-    for (const server of Object.values(mcp.mcpServers)) {
-      expect(server.command).toBe('npx');
-      expect(server.args).toEqual(['-y', pkg.name]);
-      expect(JSON.stringify(server)).not.toContain('dist/');
-    }
+  it('every version-bearing file is registered with release-please', () => {
+    expect(checkReleaseFiles({ root: ROOT, versionFiles: ['src/version.ts'] })).toEqual([]);
   });
 });

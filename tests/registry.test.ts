@@ -42,7 +42,7 @@ describe('OtcRegistry.for', () => {
 
   it('passes its fetch implementation down to every client it builds', async () => {
     const fetchImpl = vi.fn(
-      async () =>
+      async (_input: string | URL | Request) =>
         new Response(JSON.stringify({ name: 'Mile High on the Cheap' }), {
           headers: { 'content-type': 'application/json' },
         }),
