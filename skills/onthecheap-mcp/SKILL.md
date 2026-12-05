@@ -64,7 +64,8 @@ use `otc_search_posts` with `site: "national"` for national deals.
 
 On the Cheap is a member of the **family** group (mcp-host context groups): 7 of 8 tools carry `_meta.mint`; `otc_healthcheck` carries none.
 
-- Nothing here answers **what's new** or **what's due** or **what's on**.
+- No canonical read for **what's on**: the tools listed under it below answer it, but none is the group's default.
+- Nothing here answers **what's new** or **what's due**.
 - Every other hinted tool, by intent:
   - **lookup:** `otc_search_posts`, `otc_get_post`, `otc_list_categories`, `otc_list_locations`, `otc_list_sites`
   - **what's on:** `otc_list_events`, `otc_events_month_overview`
