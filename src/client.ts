@@ -1,4 +1,4 @@
-import { EdgeBlockedError, McpToolError, detectEdgeBlock, errorKindOf, fetchBounded } from '@chrischall/mcp-utils';
+import { EdgeBlockedError, McpToolError, assertNotEdgeBlocked, errorKindOf, fetchBounded, messageOf } from '@chrischall/mcp-utils';
 import {
   runCredentialHealthcheck,
   type CredentialHealthcheckResult,
@@ -240,7 +240,7 @@ export class OtcClient {
         });
       }
       throw new OtcUnreachableError(
-        `Could not reach ${this.baseUrl}: ${e instanceof Error ? e.message : String(e)}`,
+        `Could not reach ${this.baseUrl}: ${messageOf(e)}`,
         { hint: 'Check network connectivity; the site needs no credentials.', cause: e },
       );
     }
@@ -248,14 +248,10 @@ export class OtcClient {
     // every response, not just non-2xx: a challenge can arrive as 200, and the
     // events pages are parsed from HTML, where it would read as an empty day
     // (chrischall/mcp-host#1015).
-    const edge = detectEdgeBlock({ body, headers: res.headers, status: res.status });
-    if (edge) {
-      throw new EdgeBlockedError(res.status, edge.vendor, {
-        service: this.site?.name ?? this.baseUrl,
-        method: 'GET',
-        path: new URL(url).pathname,
-      });
-    }
+    assertNotEdgeBlocked(
+      { body, headers: res.headers, status: res.status },
+      { service, method: 'GET', path: new URL(url).pathname },
+    );
     if (!res.ok) throw this.httpError(res.status, url, body);
     return { res, body };
   }
