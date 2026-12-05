@@ -22,6 +22,7 @@ const registry = new OtcRegistry();
 /** The shared healthcheck envelope a reachable site reports. */
 const HEALTHY = {
   ok: true,
+  server: { name: 'onthecheap-mcp', version: '0.0.0-test' },
   credential: { source: 'none-required', resolved: true },
   probe: { url: 'https://www.charlotteonthecheap.com/wp-json/', elapsed_ms: 1 },
   hint: 'reachable',

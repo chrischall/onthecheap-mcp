@@ -1,6 +1,6 @@
 import { describe, it, expect, afterAll } from 'vitest';
 import { createTestHarness } from '@chrischall/mcp-utils/test';
-import { OtcClient } from '../src/client.js';
+import { OtcRegistry } from '../src/registry.js';
 import { registerPostTools } from '../src/tools/posts.js';
 import { registerEventTools } from '../src/tools/events.js';
 import { registerTaxonomyTools, registerUtilityTools } from '../src/tools/taxonomy.js';
@@ -15,12 +15,12 @@ describe('tool registry', () => {
   });
 
   it('exposes the expected tools', async () => {
-    const client = new OtcClient();
+    const registry = new OtcRegistry();
     harness = await createTestHarness((server) => {
-      registerPostTools(server, client);
-      registerEventTools(server, client);
-      registerTaxonomyTools(server, client);
-      registerUtilityTools(server, client);
+      registerPostTools(server, registry);
+      registerEventTools(server, registry);
+      registerTaxonomyTools(server, registry);
+      registerUtilityTools(server, registry);
     });
 
     const names = (await harness.listTools()).map((t: { name: string }) => t.name).sort();
