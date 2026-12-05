@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.3.1](https://github.com/chrischall/onthecheap-mcp/compare/v1.3.0...v1.3.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* adopt mcp-utils 3.13 shared kit (brief view, mint hints, bridge port) ([#152](https://github.com/chrischall/onthecheap-mcp/issues/152)) ([8ee5f55](https://github.com/chrischall/onthecheap-mcp/commit/8ee5f55ccc054a524a42c3b106235fab64ff49b8))
+* **deps:** Bump @chrischall/mcp-utils ([#146](https://github.com/chrischall/onthecheap-mcp/issues/146)) ([f214bf1](https://github.com/chrischall/onthecheap-mcp/commit/f214bf10621770296d641c9f8c180baa0ea22e84))
+* **deps:** Bump cross-spawn ([#151](https://github.com/chrischall/onthecheap-mcp/issues/151)) ([78d8374](https://github.com/chrischall/onthecheap-mcp/commit/78d83748e7cabaa80c7952ccf96b9a677dd3f21f))
+* **deps:** Bump the production-dependencies group with 2 updates ([#143](https://github.com/chrischall/onthecheap-mcp/issues/143)) ([57abe4c](https://github.com/chrischall/onthecheap-mcp/commit/57abe4c3e18a8c8b24849f376c49982322559027))
+
 ## [1.3.0](https://github.com/chrischall/onthecheap-mcp/compare/v1.2.0...v1.3.0) (2026-11-11)
 
 
