@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.3.1](https://github.com/chrischall/onthecheap-mcp/compare/v1.3.0...v1.3.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* adopt mcp-utils 3.13 shared kit (brief view, mint hints, bridge port) ([#152](https://github.com/chrischall/onthecheap-mcp/issues/152)) ([8ee5f55](https://github.com/chrischall/onthecheap-mcp/commit/8ee5f55ccc054a524a42c3b106235fab64ff49b8))
+* **deps:** Bump @chrischall/mcp-utils ([#146](https://github.com/chrischall/onthecheap-mcp/issues/146)) ([f214bf1](https://github.com/chrischall/onthecheap-mcp/commit/f214bf10621770296d641c9f8c180baa0ea22e84))
+* **deps:** Bump cross-spawn ([#151](https://github.com/chrischall/onthecheap-mcp/issues/151)) ([78d8374](https://github.com/chrischall/onthecheap-mcp/commit/78d83748e7cabaa80c7952ccf96b9a677dd3f21f))
+* **deps:** bump mcp-utils to 3.13.1 and address 3.13 kit review follow-ups ([#154](https://github.com/chrischall/onthecheap-mcp/issues/154)) ([82646ae](https://github.com/chrischall/onthecheap-mcp/commit/82646ae5baf154995b3dd8640898a63bfe15a6ca))
+* **deps:** bump mcp-utils to 3.13.2 and regenerate skill sections ([#155](https://github.com/chrischall/onthecheap-mcp/issues/155)) ([742976a](https://github.com/chrischall/onthecheap-mcp/commit/742976a08697b1f664d38e4305ae0f120447d5ff))
+* **deps:** Bump node-html-parser ([#156](https://github.com/chrischall/onthecheap-mcp/issues/156)) ([7f26c55](https://github.com/chrischall/onthecheap-mcp/commit/7f26c55588b71742011b6fbf0918e91ee48f85b8))
+* **deps:** Bump the production-dependencies group with 2 updates ([#143](https://github.com/chrischall/onthecheap-mcp/issues/143)) ([57abe4c](https://github.com/chrischall/onthecheap-mcp/commit/57abe4c3e18a8c8b24849f376c49982322559027))
+
 ## [1.3.0](https://github.com/chrischall/onthecheap-mcp/compare/v1.2.0...v1.3.0) (2026-11-11)
 
 
