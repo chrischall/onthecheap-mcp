@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.2](https://github.com/chrischall/onthecheap-mcp/compare/v1.3.1...v1.3.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump @chrischall/mcp-utils to 3.17.1 ([#164](https://github.com/chrischall/onthecheap-mcp/issues/164)) ([6ac4a0b](https://github.com/chrischall/onthecheap-mcp/commit/6ac4a0b38d01f6592440625007185da0d3f0f8cc))
+* **deps:** bump the MCP SDK to 2.6.0 ([#166](https://github.com/chrischall/onthecheap-mcp/issues/166)) ([cf7d155](https://github.com/chrischall/onthecheap-mcp/commit/cf7d1555ada40e038a8e3673ef56c9bda802a357))
+
 ## [1.3.1](https://github.com/chrischall/onthecheap-mcp/compare/v1.3.0...v1.3.1) (2026-12-20)
 
 
